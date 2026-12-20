@@ -13,3 +13,22 @@ FROM
     INNER JOIN events AS e ON b.event_id = e.id
 ORDER BY
     b.id ASC;
+
+-- Query 2 · Events with no booking history
+SELECT
+    e.id AS event_id,
+    e.title AS title,
+    e.category AS category
+FROM
+    events AS e
+WHERE
+    NOT EXISTS (
+        SELECT
+            1
+        FROM
+            bookings AS b
+        WHERE
+            b.event_id = e.id
+    )
+ORDER BY
+    e.id ASC;

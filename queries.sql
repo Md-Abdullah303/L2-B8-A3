@@ -1,0 +1,15 @@
+-- Query 1 · Booking history
+SELECT
+    b.id AS booking_id,
+    u.name AS attendee_name,
+    e.id AS event_id,
+    e.title AS event_title,
+    b.tickets_booked AS tickets_booked,
+    b.total_price AS total_price,
+    b.status AS status
+FROM
+    bookings AS b
+    INNER JOIN users AS u ON b.attendee_id = u.id
+    INNER JOIN events AS e ON b.event_id = e.id
+ORDER BY
+    b.id ASC;
